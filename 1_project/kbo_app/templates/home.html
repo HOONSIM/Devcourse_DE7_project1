@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}메인 페이지{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ============================= -->
+<!-- 캐러셀 -->
+<!-- ============================= -->
+<div class="carousel">
+    <div class="slides">
+        <img src="{% static 'images/main_home/img1.jpg' %}" alt="이미지1" class="active">
+        <img src="{% static 'images/main_home/img2.jpg' %}" alt="이미지2">
+        <img src="{% static 'images/main_home/img3.jpg' %}" alt="이미지3">
+    </div>
+
+    <!-- 인디케이터 버튼 -->
+    <div class="visual-btn">
+        <span class="on" data-index="0"></span>
+        <span data-index="1"></span>
+        <span data-index="2"></span>
+    </div>
+</div>
+
+<!-- ============================= -->
+<!-- 팀 순위 테이블 -->
+<!-- ============================= -->
+<table class="ranking">
+    <thead>
+        <tr>
+            <th class="ranking-title" colspan="11">2025 정규리그 순위</th>
+        </tr>
+        <tr>
+            <th>순위</th>
+            <th>팀</th>
+            <th>승률</th>
+            <th>게임차</th>
+            <th>승</th>
+            <th>무</th>
+            <th>패</th>
+            <th>경기</th>
+            <th>연속</th>
+            <th>타율</th>
+            <th>최근 5경기</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for team in teams %}
+        <tr>
+            <td>{{ team.rank }}</td>
+            <td>{{ team.name }}</td>
+            <td>{{ team.win_rate }}</td>
+            <td>{{ team.gap }}</td>
+            <td>{{ team.win }}</td>
+            <td>{{ team.draw }}</td>
+            <td>{{ team.lose }}</td>
+            <td>{{ team.games }}</td>
+            <td>{{ team.streak }}</td>
+            <td>{{ team.avg }}</td>
+            <td>{{ team.last5 }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'js/carousel.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,12 @@
+[
+    {"rank": 1, "name": "KIA", "win_rate": 0.625, "gap": "0", "win": 50, "draw": 0, "lose": 30, "games": 80, "streak": "3승", "avg": 0.278, "last5": "3승2패"},
+    {"rank": 2, "name": "LG", "win_rate": 0.600, "gap": "2.0", "win": 48, "draw": 0, "lose": 32, "games": 80, "streak": "2승", "avg": 0.275, "last5": "4승1패"},
+    {"rank": 3, "name": "SSG", "win_rate": 0.590, "gap": "2.5", "win": 47, "draw": 1, "lose": 32, "games": 80, "streak": "1패", "avg": 0.276, "last5": "2승3패"},
+    {"rank": 4, "name": "삼성", "win_rate": 0.580, "gap": "3.0", "win": 46, "draw": 1, "lose": 33, "games": 80, "streak": "3승", "avg": 0.274, "last5": "3승2패"},
+    {"rank": 5, "name": "NC", "win_rate": 0.570, "gap": "4.0", "win": 45, "draw": 0, "lose": 34, "games": 79, "streak": "2패", "avg": 0.272, "last5": "1승4패"},
+    {"rank": 6, "name": "키움", "win_rate": 0.560, "gap": "5.0", "win": 44, "draw": 1, "lose": 34, "games": 79, "streak": "1승", "avg": 0.270, "last5": "3승2패"},
+    {"rank": 7, "name": "두산", "win_rate": 0.550, "gap": "6.0", "win": 43, "draw": 0, "lose": 35, "games": 78, "streak": "2패", "avg": 0.268, "last5": "2승3패"},
+    {"rank": 8, "name": "롯데", "win_rate": 0.540, "gap": "7.0", "win": 42, "draw": 0, "lose": 36, "games": 78, "streak": "1승", "avg": 0.267, "last5": "3승2패"},
+    {"rank": 9, "name": "KT", "win_rate": 0.530, "gap": "8.0", "win": 41, "draw": 1, "lose": 36, "games": 78, "streak": "3패", "avg": 0.265, "last5": "0승5패"},
+    {"rank": 10, "name": "한화", "win_rate": 0.520, "gap": "9.0", "win": 40, "draw": 0, "lose": 37, "games": 77, "streak": "2승", "avg": 0.263, "last5": "2승3패"}
+]

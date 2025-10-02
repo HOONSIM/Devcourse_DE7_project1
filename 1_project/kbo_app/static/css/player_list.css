@@ -1,0 +1,85 @@
+/* ============================= */
+/* 선수 목록 페이지 전용 CSS */
+/* ============================= */
+
+/* 컨테이너 */
+.player-list-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+/* 필터 & 검색 영역 */
+.filter-search {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.filters select,
+.filters label {
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.search-box input {
+    padding: 5px;
+    font-size: 14px;
+}
+
+.search-box button {
+    padding: 5px 10px;
+    margin-left: 5px;
+    background: #f39c12;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.search-box button:hover {
+    background: #d35400;
+}
+
+/* 선수 테이블 */
+.player-ranking {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.player-ranking thead {
+    background: linear-gradient(90deg, #2c3e50, #34495e);
+    color: white;
+}
+
+.player-ranking th {
+    padding: 10px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.player-ranking td {
+    padding: 8px;
+    border: 1px solid #ddd;
+    font-size: 13px;
+}
+
+.player-ranking tbody tr:nth-child(odd) {
+    background: #f9f9f9;
+}
+
+.player-ranking tbody tr:nth-child(even) {
+    background: #ffffff;
+}
+
+.player-ranking tbody tr:hover {
+    background: #f1f7ff;
+    transition: 0.3s ease;
+}
