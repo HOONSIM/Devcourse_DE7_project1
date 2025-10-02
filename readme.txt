@@ -8,7 +8,7 @@ git/github 사용 시 필요한 내용들 공부 한 것 공유합니다.
 
 1. 우선 여러분들은 원하시는 위치에 폴더를 하나 생성해주시고, vscode를 열어서 해당 폴더에 들어갑니다. (vscode를 사용하지 않으신다면 죄송합니다. 거기까진 모르겠습니다. ㅜㅜ)
 vscode의 하단창 -> 터미널 -> + 버튼 옆 아래 화살표 -> git bash를 열어서
-https://github.com/DevCourse-DE7-1-4-Next-Level/NextLevel_KBO_project.git
+git clone https://github.com/DevCourse-DE7-1-4-Next-Level/NextLevel_KBO_project.git
 을 입력합니다. (git init 안 해도 된다고 함.)
 그러면 기본적으로 로컬에도 main 브랜치가 자동으로 생성된다고 합니다. git barnch를 입력하여 확인하면 main 브랜치가 있는 것을
 확인하실 수 있을 겁니다. 이 로컬 main 브랜치는 원격 dev 브랜치(Github에 저장된 main 브랜치)와 연동됩니다.
