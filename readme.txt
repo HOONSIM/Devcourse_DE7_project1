@@ -132,3 +132,6 @@ git push -u origin 개인브랜치명
 추가. (팁이나 추가로 알게된 사항이 있으면 추가하겠습니다.)
 git branch : 로컬에 있는 branch 목록을 보여줌
 git branch -r : 원격(Github)에 있는 branch 목록을 보여줌
+
+git switch 브랜치명  //  git checkout 브랜치명 : 모두 브랜치를 이동하나, github 공식 문서에서 브랜치 이동 시 switch 사용을 권장함.
+이유는 여러가지가 있던데 궁금하시면 gpt에게..
