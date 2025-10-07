@@ -1,0 +1,62 @@
+[33mcommit e147af685e036af6a1375f8ce4e82681db7977ea[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mhoon[m[33m)[m
+Author: SimHoon <simhoon1023@gmail.com>
+Date:   Tue Oct 7 16:29:20 2025 +0900
+
+    data_set 폴더에 hoon_team_matchup 폴더 추가. 팀대팀 매치업 png 파일 90개 들어있는 파일입니다.
+
+[33mcommit 496ed6315bce2b26dab5edc90cb346d2eb0f5317[m[33m ([m[1;31morigin/dev[m[33m, [m[1;32mdev[m[33m)[m
+Author: dahye83 <66350120+dahye83@users.noreply.github.com>
+Date:   Sun Oct 5 15:36:53 2025 +0900
+
+    팀기록 2025년 정규시즌 최종 버전 업로드
+    
+    1. 팀기록(타자,투수,수비,주루) 부분 10월 5일자로 최신 업데이트
+    2. 심훈님이 노션에 올려주신 코드를 활용하였습니다.
+
+[33mcommit 20ffd185627693c0628e68a6170bf38e44e69534[m
+Author: SimHoon <simhoon1023@gmail.com>
+Date:   Fri Oct 3 00:00:12 2025 +0900
+
+    readme.txt 파일 삭제 및 readme.md 파일 생성
+
+[33mcommit 09f6de661b0ae51b2d289fe691076e7e70ccb857[m
+Author: SimHoon <simhoon1023@gmail.com>
+Date:   Thu Oct 2 23:40:21 2025 +0900
+
+    readme.txt 파일 삭제 및 readme.md 파일 생성
+
+[33mcommit 472a30673d5b1ab1f229a1464ff63c9d1d8d6145[m
+Author: SimHoon <simhoon1023@gmail.com>
+Date:   Thu Oct 2 23:21:47 2025 +0900
+
+    추가 부분 git switch vs git checkout
+
+[33mcommit 7352b8c2eda39fff9c14de37f003ba9f0429295d[m
+Author: SimHoon <simhoon1023@gmail.com>
+Date:   Thu Oct 2 23:15:02 2025 +0900
+
+    1번 git clone 빠져서 추가했습니다.
+
+[33mcommit 1e8cf06b126686201757a137be59c9ded5fd26ea[m
+Author: SimHoon <simhoon1023@gmail.com>
+Date:   Thu Oct 2 23:06:59 2025 +0900
+
+    readme.txt 파일에 서론 내용을 추가했습니다.
+
+[33mcommit 752c7d965586e157891b64bc706d053f9049dd93[m
+Author: SimHoon <simhoon1023@gmail.com>
+Date:   Thu Oct 2 23:04:56 2025 +0900
+
+    readme.txt 파일에 git//github 공부한 내용을 공유합니다.
+
+[33mcommit 53768e7e650e7e941c18fe715a07db9457d203dc[m
+Author: SimHoon <simhoon1023@gmail.com>
+Date:   Thu Oct 2 21:59:46 2025 +0900
+
+    혁주님께서 만드신 1_project 폴더 commit
+
+[33mcommit 211525a8e094b7575134602d985822308565c7c8[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m
+Author: SimHoon <simhoon1023@gmail.com>
+Date:   Thu Oct 2 21:43:02 2025 +0900
+
+    first commit

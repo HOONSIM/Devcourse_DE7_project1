@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}구단별 상대 정보{% endblock %}
+
+{% block content %}
+<style>
+    .center-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+    .logo-grid {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .logo-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .logo-item img {
+        max-width: 90%;
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        border: 2px solid transparent;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: border 0.2s;
+    }
+
+    .team-name {
+        font-size: 14px;
+        text-align: center;
+    }
+
+    input[type="radio"]:checked + label img {
+        border: 2px solid red;
+    }
+
+    .matchup-container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 10px;
+    }
+
+    .matchup-img {
+        max-width: 80%;
+        width: 1300px;
+        height: auto;
+        z-index: 0;
+    }
+
+    .side-logo {
+        position: absolute;
+        width: 150px;
+        height: auto;
+        object-fit: contain;
+        opacity: 0.5;
+        transform: translateY(-100%);
+        z-index: 2;
+    }
+
+    .left-logo {
+        left: -50px;
+    }
+
+    .right-logo {
+        right: -40px;
+    }
+</style>
+
+<div class="center-container">
+    <h1>구단별 상대 정보</h1>
+
+    <form method="get" style="display: flex; flex-direction: column; align-items: center;">
+        <h2>팀 1</h2>
+        <div class="logo-grid">
+            {% for team in teams %}
+                <input type="radio" 
+                    name="team1" 
+                    id="team1-{{ team }}" 
+                    value="{{ team }}" {% if selected_team1 == team %}checked{% endif %} 
+                    hidden>
+                <label for="team1-{{ team }}" class="logo-item">
+                    <img src="{% static 'images/emblem/' %}{{ team }}.png" alt="{{ team }}">
+                    <div class='team-name'>{{ team }}</div>
+                </label>
+            {% endfor %}
+        </div>
+
+        <h2>팀 2</h2>
+        <div class="logo-grid">
+            {% for team in teams %}
+                <input type="radio" 
+                    name="team2" 
+                    id="team2-{{ team }}" 
+                    value="{{ team }}" {% if selected_team2 == team %}checked{% endif %} 
+                    hidden>
+                <label for="team2-{{ team }}" class="logo-item">
+                    <img src="{% static 'images/emblem/' %}{{ team }}.png" alt="{{ team }}">
+                    <div class='team-name'>{{ team }}</div>
+                </label>
+            {% endfor %}
+        </div>
+
+        <button type="submit">확인하기</button>
+    </form>
+
+    {% if selected_team1 and selected_team2 %}
+        {% if selected_team1 == selected_team2 %}
+            <p style="color: red;">팀1과 팀2에서 서로 다른 팀을 선택하고, 확인하기 버튼을 눌러주세요.</p>
+        {% else %}
+        <div class="matchup-container">
+            <img src="{% static 'images/emblem/' %}{{ selected_team1 }}.png" class="side-logo left-logo" alt="{{ selected_team1 }}">
+            <img src="{% static image_url %}" class="matchup-img">
+            <img src="{% static 'images/emblem/' %}{{ selected_team2 }}.png" class="side-logo right-logo" alt="{{ selected_team2 }}">
+        </div>
+        {% endif %}
+    {% else %}
+        <p style="color: black;">팀1과 팀2에서 서로 다른 팀을 선택하고, 확인하기 버튼을 눌러주세요.</p>
+    {% endif %}
+</div>
+{% endblock %}
