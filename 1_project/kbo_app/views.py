@@ -1,8 +1,6 @@
 import json
 from pathlib import Path
 from django.shortcuts import render
-from django.conf import settings
-from django.contrib.staticfiles.storage import staticfiles_storage
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -25,7 +23,7 @@ def team_info(request):
 def team_metrics(request):
     return render(request, 'team_metrics.html') # 구단 지표
 
-def team_matchup(request):
+def team_matchup(request): # 구단별 상대 정보
     teams = [
         'LG', '두산', 'SSG', 'KT', 'NC', 
         'KIA', '롯데', '삼성', '한화', '키움'
@@ -43,7 +41,7 @@ def team_matchup(request):
         'selected_team1': selected_team1,
         'selected_team2': selected_team2,
         'image_url': image_url,
-    })# 구단 상대 정보
+    })
 
 def ranking_change(request):
     return render(request, 'ranking_change.html') # 순위 변경 창
