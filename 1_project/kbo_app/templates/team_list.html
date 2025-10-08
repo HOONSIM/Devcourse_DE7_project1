@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>구단 정보</title>
+    <link rel="stylesheet" href="kbo_app/static/css/team_list.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+    <div class="team_list-container">
+        
+        <div class="control-panel">
+            <div class="tab-controls">
+                <button id="tab-hitter" class="active" data-type="hitter">타자</button>
+                <button id="tab-pitcher" data-type="pitcher">투수</button>
+                <button id="tab-defense" data-type="defense">수비</button>
+                <button id="tab-runner" data-type="runner">주루</button>
+            </div>
+            <select id="year-select"></select>
+        </div>
+
+        <h2>TOP 5</h2>
+        <div id="top5-display" class="top5-cards"></div>
+
+        <div class="ranking-area">
+            <h2>전체 팀 기록</h2>
+            <table id="ranking-table"></table>
+        </div>
+
+        <div class="heatmap-section">
+            <h2>Heatmap</h2>
+            <div class="heatmap-container">
+                <!-- 여기에 이미지 삽입 -->
+                <img id="heatmapImage" 
+                    src="kbo_app/static/images/heatmaps/2024_hitter.png" 
+                    alt="히트맵" 
+                    style="max-width: 100%; height: auto; border:1px solid #ccc;">
+            </div>
+        </div>
+    </div>
+
+    <script src="team_list.js"></script>
+</body>
+</html>
