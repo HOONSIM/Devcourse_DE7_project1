@@ -1,0 +1,192 @@
+/* fonts */
+@font-face {
+    font-family : 'KBO-Bold';
+    src: url('../font/KBO_Dia_Gothic_bold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family : 'KBO-medium';
+    src: url('../font/KBO_Dia_Gothic_medium.ttf') format('truetype');
+}
+
+@font-face {
+    font-family : 'KBO-light';
+    src: url('../font/KBO_Dia_Gothic_light.ttf') format('truetype');
+}
+
+/* width setting */
+body {
+  overflow-x: hidden;
+}
+
+/* select box */
+.select-container {
+    max-width: 100%;
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom:20px;
+}
+
+#teamSelect,
+#yearSelect {
+    padding: 8px 12px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    font-family: 'KBO-medium';
+    font-size: 14px;
+    line-height: 3;
+    background-color: #fff;
+    color: #333;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+}
+
+#teamSelect:hover,
+#yearSelect:hover {
+    border-color: #888;
+}
+
+#teamSelect:focus,
+#yearSelect:focus {
+    border-color: #555;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+#teamSelect option {
+    padding: 8px;
+}
+
+/* team summary section */
+#teamHeader {
+    width: 100%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    transition: background-color 0.5s ease;
+}
+
+/* team select */
+#teamHeader .team-select {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px 40px 10px 40px;
+}
+
+/* team summary */
+#teamSummary {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 20px 40px;
+    border-radius:15px;
+    margin-bottom:30px;
+    gap:15px;
+    display:none;
+}
+
+.team-info-left {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    gap: 15px;
+}
+
+#teamLogo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: contain;
+    display: none;
+}
+
+.team-text {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 20px;
+}
+
+#teamName {
+    font-family: 'KBO-bold';
+    font-size: 52px;
+    color: #fff;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+}
+
+#teamHome {
+    font-family: 'KBO-light';
+    font-size: 18px;
+    color: #f9f9f9;
+    line-height: 1.4;
+    margin-bottom: 1px;
+}
+
+/* rank section */
+#teamRank {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+/* 2025 rank */
+.rank-2025 .rank2025-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    row-gap: 6px; 
+}
+
+.rank-year-2025 {
+    font-family: 'KBO-medium';
+    font-size: 12px;
+    color: #cacaca;
+}
+
+.rank-number-2025 {
+    font-family: 'KBO-bold';
+    font-size: 25px;
+    color: gray
+}
+
+/* selected year & rank */
+.rank-selected {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    row-gap: 6px;
+}
+
+.year-champion-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    row-gap: 6px;
+}
+
+.champion {
+    color: #ffefb9;
+    font-family: 'KBO-bold';
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.selected-year {
+    font-family: 'KBO-medium';
+    font-size: 20px;
+    color: #cacaca;
+}
+
+.selected-rank {
+    font-family: 'KBO-bold';
+    font-size: 60px;
+    color: #FFC000;
+    text-shadow: 1px 1px 5px rgba(0,0,0,1);
+    align-items: bottom;
+}

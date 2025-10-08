@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}KBO 시각화{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
 </head>
 <body>
 
@@ -19,7 +20,7 @@
         <!-- 메뉴 링크 -->
         <div class="nav-links" id="navLinks">
             <a href="{% url 'team_info' %}" class="{% if request.resolver_match.url_name == 'team_info' %}active{% endif %}">구단 정보</a>
-            <a href="{% url 'team_metrics' %}" class="{% if request.resolver_match.url_name == 'team_metrics' %}active{% endif %}">구단별 지표</a>
+            <a href="{% url 'team_metrics' %}" class="{% if request.resolver_match.url_name == 'team_metrics' %}active{% endif %}">구단별 경기력 지표</a>
             <a href="{% url 'team_matchup' %}" class="{% if request.resolver_match.url_name == 'team_matchup' %}active{% endif %}">구단별 상대 정보</a>
             <a href="{% url 'ranking_change' %}" class="{% if request.resolver_match.url_name == 'ranking_change' %}active{% endif %}">KBO 순위 변동</a>
         </div>
