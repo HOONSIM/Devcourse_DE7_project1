@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}2025 KBO 순위 변동{% endblock %}
+{% block title %}KBO 순위 변동{% endblock %}
 
 {% block content %}
 <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
@@ -42,7 +42,7 @@ function drawGraph(data) {
     });
 
     const layout = {
-        title: 'KBO 2025 시즌 구단별 순위 변동',
+        title: 'KBO 구단별 순위 변동',
         yaxis: {autorange: "reversed", dtick:1, title:"순위"},
         xaxis: {title:"날짜"},
         legend: {itemclick:"toggle", itemdoubleclick:"toggleothers"}

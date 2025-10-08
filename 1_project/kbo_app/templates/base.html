@@ -21,7 +21,7 @@
             <a href="{% url 'team_info' %}" class="{% if request.resolver_match.url_name == 'team_info' %}active{% endif %}">구단 정보</a>
             <a href="{% url 'team_metrics' %}" class="{% if request.resolver_match.url_name == 'team_metrics' %}active{% endif %}">구단별 지표</a>
             <a href="{% url 'team_matchup' %}" class="{% if request.resolver_match.url_name == 'team_matchup' %}active{% endif %}">구단별 상대 정보</a>
-            <a href="{% url 'ranking_change' %}" class="{% if request.resolver_match.url_name == 'ranking_change' %}active{% endif %}">2025 KBO 순위 변동</a>
+            <a href="{% url 'ranking_change' %}" class="{% if request.resolver_match.url_name == 'ranking_change' %}active{% endif %}">KBO 순위 변동</a>
         </div>
     </div>
 </nav>
