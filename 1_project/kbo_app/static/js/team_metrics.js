@@ -22,7 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const team = teamSelect.value;
         const year = yearSelect.value;
 
-        // 팀 선택이 안된 경우 초기화하기
         if (!team || !year) {
             teamSummary.style.display = "none";
             teamLogo.style.display = "none";
@@ -35,24 +34,21 @@ document.addEventListener('DOMContentLoaded', () => {
             teamHeader.style.backgroundColor = "#ffffff";
             return;
         } else {
-            // 선택한 팀이 있으면 다시 보여야 함
             attackChart.style.display = "block";
             defenseChart.style.display = "block";
         }
 
-        console.log(`🔍 선택된 팀: ${team}`);
-        console.log(`🔍 선택된 연도: ${year}`);
+        console.log(`선택된 팀: ${team}`);
+        console.log(`선택된 연도: ${year}`);
 
-        // 팀 정보 영역 보이기
         teamSummary.style.display = "flex";
 
         if (team_colors[team]) {
             teamHeader.style.backgroundColor = team_colors[team];
         } else {
-            teamHeader.style.backgroundColor = "#ffffff"; // 기본 흰색
+            teamHeader.style.backgroundColor = "#ffffff";
         }
 
-        //Django API 호출
         fetch(`/get_team_summary/?team=${team}&year=${year}`)
             .then(response => {
                 if(!response.ok) throw new Error(`서버 오류: ${response.status}`);
@@ -65,7 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
 
-                // 이미지 파일 적용
                 if (data.img_name) {
                     teamLogo.src = `/static/images/emblem/emblem_${data.img_name}.png`;
                     teamLogo.style.display = "block";
@@ -73,33 +68,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     teamLogo.style.display = "none";
                 }
 
-                // 팀 정보 표시
                 teamName.innerHTML = data.fullname;
                 teamHome.innerHTML = `<div><strong>연고지</strong> | ${data.region}</div>
                                 <div><strong>홈구장</strong> | ${data.home_stadium}</div>`;
-                // teamRank.innerHTML = `${data.rank}위`;
 
-                // let rankHtml = `<div class="rank-year">${year}`;
-
-                // // 1위 + 2025년 제외 시 우승 문구 추가
-                // if (year != 2025 && data.rank === 1) {
-                //     rankHtml += ` <span style="color:#E8002B; margin-left:5px;">🏆 한국시리즈 우승</span>`;
-                // }
-
-                // rankHtml += `</div>`;
-
-                // // rank-number 문자열
-                // let rankNumberText = `${data.rank}위`;
-
-                // // 2025년 순위가 필요하면 왼쪽에 추가
-                // if (year != 2025 && data.rank2025 !== undefined) {
-                //     rankNumberText = `2025: ${data.rank2025}위 | ${rankNumberText}`;
-                // }
-
-                // // 최종 innerHTML 설정
-                // teamRank.innerHTML = rankHtml + `<div class="rank-number">${rankNumberText}</div>`;
-
-                // 2025년 순위
                 let rank2025Html = "";
                 if (year != 2025 && data.rank2025 !== undefined) {
                     rank2025Html = `
@@ -109,7 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>`;
                 }
 
-                // 선택된 연도와 우승정보
                 let yearchampionHtml = `<div class="year-champion-container">`;
 
                 if (year != 2025 && data.rank === 1) {
@@ -119,10 +90,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 yearchampionHtml += `<div class="selected-year">${year}</div>`;
                 yearchampionHtml += `</div>`;
 
-                // 선택된 연도의 순위
                 let selectedRankHtml = `<div class="selected-rank">${data.rank}위</div>`;
 
-                // 최종 rank부분의 innerHTML
                 teamRank.innerHTML = `
                 <div class="rank-2025">${rank2025Html}</div>
                 <div class="rank-selected">
@@ -131,7 +100,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 `;
                 
-                // 공격&수비 차트 시각화 표시
                 fetch(`/get_metrics_data?team=${team}&year=${year}`)
                     .then(response => {
                         if (!response.ok) throw new Error(`서버 오류: ${response.status}`);
@@ -141,17 +109,15 @@ document.addEventListener('DOMContentLoaded', () => {
                         const attackData = JSON.parse(data.attack_chart);
                         const defenseData = JSON.parse(data.defense_chart);
 
-                        Plotly.newPlot('attackChart', attackData.data, attackData.layout);
-                        Plotly.newPlot('defenseChart', defenseData.data, defenseData.layout);
+                        Plotly.newPlot('attackChart', attackData.data, attackData.layout, {responsive: true});
+                        Plotly.newPlot('defenseChart', defenseData.data, defenseData.layout, {responsive: true});
                         
-                        // 수비지표 렌더링 후 문구 표시
                         defenseDescription.style.display = 'block';
-                    }) // fetch 2
+                    })
                     .catch(err => console.error("차트 로드 중 오류:", err));
-            }) // fetch 1
+            })
             .catch(error => console.error("팀 정보 로드 중 오류:", error));
     }
-    // 이벤트 바인딩
     teamSelect.addEventListener('change', loadCharts);
     yearSelect.addEventListener('change', loadCharts);
 });

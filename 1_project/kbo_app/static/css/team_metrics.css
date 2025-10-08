@@ -1,3 +1,4 @@
+/* fonts */
 @font-face {
     font-family : 'KBO-Bold';
     src: url('../font/KBO_Dia_Gothic_bold.ttf') format('truetype');
@@ -13,10 +14,18 @@
     src: url('../font/KBO_Dia_Gothic_light.ttf') format('truetype');
 }
 
+/* width setting */
+body {
+  overflow-x: hidden;
+}
+
+/* select box */
 .select-container {
+    max-width: 100%;
     display:flex;
     justify-content:flex-end;
     align-items:center;
+    flex-wrap: wrap;
     gap: 10px;
     margin-bottom:20px;
 }
@@ -51,17 +60,17 @@
     padding: 8px;
 }
 
-/* 팀 정보 영역 */
+/* team summary section */
 #teamHeader {
     width: 100%;
-    padding: 0; /* 양쪽 여백 제거 */
+    padding: 0;
     display: flex;
     flex-direction: column;
-    background-color: #ffffff; /* 기본 배경 색상 */
-    transition: background-color 0.5s ease; /* 부드럽게 변경 */
+    background-color: #ffffff;
+    transition: background-color 0.5s ease;
 }
 
-/* 팀 선택 */
+/* team select */
 #teamHeader .team-select {
     display: flex;
     justify-content: flex-end;
@@ -69,7 +78,7 @@
     padding: 20px 40px 10px 40px;
 }
 
-/* 팀 요약 정보 */
+/* team summary */
 #teamSummary {
     display: flex;
     justify-content: space-between;
@@ -81,7 +90,6 @@
     display:none;
 }
 
-/* left side */
 .team-info-left {
     display: flex;
     flex-direction: column;
@@ -89,36 +97,28 @@
     gap: 15px;
 }
 
-/* 팀 로고 */
 #teamLogo {
     width: 200px;
     height: 200px;
     border-radius: 50%;
-    object-fit: contain; /* 모양 유지 */
+    object-fit: contain;
     display: none;
 }
 
-
-/* team-text */
 .team-text {
     display: flex;
-    /*flex-direction: column;*/
     align-items: flex-end;
     justify-content: center;
     gap: 20px;
 }
 
-
-/* 팀명 */
 #teamName {
     font-family: 'KBO-bold';
     font-size: 52px;
     color: #fff;
-    /*margin-bottom: 4px;*/
     text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
 }
 
-/* teamHome */
 #teamHome {
     font-family: 'KBO-light';
     font-size: 18px;
@@ -127,18 +127,18 @@
     margin-bottom: 1px;
 }
 
-/* 순위 태그 */
+/* rank section */
 #teamRank {
     display: flex;
-    justify-content: space-between; /* 좌우 끝 정렬 */
+    justify-content: space-between;
     align-items: flex-end;
-    gap: 20px; /* 좌우 간격 */
+    gap: 20px;
 }
 
-/* 2025 정보 */
+/* 2025 rank */
 .rank-2025 .rank2025-container {
     display: flex;
-    flex-direction: column; /* 세로 정렬 */
+    flex-direction: column;
     align-items: flex-end;
     row-gap: 6px; 
 }
@@ -155,18 +155,18 @@
     color: gray
 }
 
-/* 선택된 연도의 순위 정보 */
+/* selected year & rank */
 .rank-selected {
     display: flex;
-    flex-direction: column; /* 세로 정렬 */
-    align-items: flex-end;  /* 오른쪽 정렬 */
-    row-gap: 6px;           /* 위아래 간격 설정 (여기서 간격 조절) */
+    flex-direction: column;
+    align-items: flex-end;
+    row-gap: 6px;
 }
 
 .year-champion-container {
     display: flex;
     flex-direction: column;
-    align-items: flex-end; /* 왼쪽 정렬, 오른쪽은 flex-end로 가능 */
+    align-items: flex-end;
     row-gap: 6px;
 }
 
