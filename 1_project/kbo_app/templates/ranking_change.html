@@ -1,39 +1,65 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}2025 KBO 순위 변동{% endblock %}
+{% block title %}KBO 순위 변동{% endblock %}
 
 {% block content %}
-<style>
-    .section {
-        text-align: center;
-        margin: 50px 0;
-    }
-    .section h2 {
-        margin-bottom: 20px;
-    }
-    .ranking-img {
-        width: 90%;
-        max-width: 1200px;
-        height: auto;
-        border: 2px solid #ccc;
-        border-radius: 10px;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-    }
-</style>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 
-<div class="section">
-    <h2>상반기 순위</h2>
-    <img src="{% static 'images/KBO_team_rank_change/KBO_2025_first_half_ranking.png' %}" alt="상반기 순위" class="ranking-img">
+<div style="text-align:center; margin-bottom:20px;">
+    <label>시작일: <input type="date" id="startDate"></label>
+    <label>종료일: <input type="date" id="endDate"></label>
+    <button id="updateBtn">그래프 갱신</button>
 </div>
 
-<div class="section">
-    <h2>하반기 순위</h2>
-    <img src="{% static 'images/KBO_team_rank_change/KBO_2025_second_half_ranking.png' %}" alt="하반기 순위" class="ranking-img">
-</div>
+<div id="rankingGraph" style="width:95%; height:600px; margin:auto;"></div>
 
-<div class="section">
-    <h2>종합 순위</h2>
-    <img src="{% static 'images/KBO_team_rank_change/KBO_2025_total_ranking.png' %}" alt="종합 순위" class="ranking-img">
-</div>
+<script>
+async function fetchData(startDate=null, endDate=null) {
+    let url = "{% url 'ranking_data' %}";
+    const params = new URLSearchParams();
+    if (startDate) params.append("start_date", startDate);
+    if (endDate) params.append("end_date", endDate);
+    if (params.toString() !== "") url += "?" + params.toString();
+
+    const response = await fetch(url);
+    const data = await response.json();
+    return data;
+}
+
+function drawGraph(data) {
+    const teams = [...new Set(data.map(d => d.팀명))];
+    const traces = teams.map(team => {
+        const teamData = data.filter(d => d.팀명 === team).sort((a,b)=> new Date(a.날짜)-new Date(b.날짜));
+        return {
+            x: teamData.map(d => d.날짜),
+            y: teamData.map(d => d.순위),
+            mode: 'lines+markers',
+            name: team,
+            line: {color: teamData[0].color, width: 2},
+            marker: {size:6}
+        }
+    });
+
+    const layout = {
+        title: 'KBO 구단별 순위 변동',
+        yaxis: {autorange: "reversed", dtick:1, title:"순위"},
+        xaxis: {title:"날짜"},
+        legend: {itemclick:"toggle", itemdoubleclick:"toggleothers"}
+    };
+
+    Plotly.newPlot('rankingGraph', traces, layout, {responsive:true});
+}
+
+// 초기 로드
+fetchData().then(data => drawGraph(data));
+
+// 버튼 클릭 시 그래프 갱신
+document.getElementById('updateBtn').addEventListener('click', async () => {
+    const startDate = document.getElementById('startDate').value;
+    const endDate = document.getElementById('endDate').value;
+    const data = await fetchData(startDate, endDate);
+    drawGraph(data);
+});
+</script>
 {% endblock %}
