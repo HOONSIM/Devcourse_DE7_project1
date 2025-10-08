@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}구단별 경기력 지표{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/team_metrics.css' %}">
+{% endblock %}
+
+<!-- 콘텐츠 영역 -->
+{% block content %}
+<div class="content">
+    <div id = "teamHeader" style = "padding: 20px;">
+        <div class = "select-container">
+            <!-- 연도 선택 -->
+            <select id ="yearSelect">
+                <option value="">-- 연도 선택 --</option>
+                {% for year in years %}
+                    <option value="{{year}}">{{year}}</option>
+                {% endfor %}
+            </select>
+
+            <!-- 팀 선택 -->
+            <select id = "teamSelect">
+                <option value ="">-- 팀 선택 --</option>
+                {% for team in teams %}
+                    <option value ="{{team}}">{{team}}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+
+        <!-- 팀 요약 정보 -->
+        <div id="teamSummary">
+            <div class="team-info-left">
+                <img id="teamLogo" alt="팀 로고">
+                <div class ="team-text">
+                    <div id="teamName"></div>
+                    <div id="teamHome"></div>
+                </div>
+            </div>
+            <div id="teamRank"></div>
+        </div>
+    </div>
+
+    <!-- 공격/수비 지표 시각화 -->
+    <div style = "display: flex; justify-content: center; gap: 30px; flex-wrap:wrap; padding : 0 20px;"> 
+        <div id = "attackChart" style = "flex : 0 0 600px;"></div>
+        <div id = "defenseChartContainer" style = "text-align:center; ">
+            <div id = "defenseChart"></div>
+            <div id = "defenseDescription" style = "display: none; text-align: center; font-family: 'KBO-light'; margin-top: 20px;">
+                <p style="font-size : 14px; color:gray; line-height:1.6;">
+                    ※ 수비 지표 설명 : 레이더차트의 특성을 고려하여,<br>
+                    <b>이닝당 출루허용률·피볼넷·피홈런·피안타율·실책·평균자책점</b> 등<br>
+                    값이 낮을수록 좋은 수비력을 가졌음을 의미하는 지표는 반전하여 시각화하였습니다.<br>
+                    이에 따라 그래프의 범위가 넓을수록 수비력이 우수함을 나타냅니다.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'js/team_metrics.js' %}"></script>
+{% endblock %}

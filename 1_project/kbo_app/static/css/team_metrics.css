@@ -1,0 +1,192 @@
+@font-face {
+    font-family : 'KBO-Bold';
+    src: url('../font/KBO_Dia_Gothic_bold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family : 'KBO-medium';
+    src: url('../font/KBO_Dia_Gothic_medium.ttf') format('truetype');
+}
+
+@font-face {
+    font-family : 'KBO-light';
+    src: url('../font/KBO_Dia_Gothic_light.ttf') format('truetype');
+}
+
+.select-container {
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap: 10px;
+    margin-bottom:20px;
+}
+
+#teamSelect,
+#yearSelect {
+    padding: 8px 12px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    font-family: 'KBO-medium';
+    font-size: 14px;
+    line-height: 3;
+    background-color: #fff;
+    color: #333;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+}
+
+#teamSelect:hover,
+#yearSelect:hover {
+    border-color: #888;
+}
+
+#teamSelect:focus,
+#yearSelect:focus {
+    border-color: #555;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+#teamSelect option {
+    padding: 8px;
+}
+
+/* 팀 정보 영역 */
+#teamHeader {
+    width: 100%;
+    padding: 0; /* 양쪽 여백 제거 */
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff; /* 기본 배경 색상 */
+    transition: background-color 0.5s ease; /* 부드럽게 변경 */
+}
+
+/* 팀 선택 */
+#teamHeader .team-select {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px 40px 10px 40px;
+}
+
+/* 팀 요약 정보 */
+#teamSummary {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 20px 40px;
+    border-radius:15px;
+    margin-bottom:30px;
+    gap:15px;
+    display:none;
+}
+
+/* left side */
+.team-info-left {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    gap: 15px;
+}
+
+/* 팀 로고 */
+#teamLogo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: contain; /* 모양 유지 */
+    display: none;
+}
+
+
+/* team-text */
+.team-text {
+    display: flex;
+    /*flex-direction: column;*/
+    align-items: flex-end;
+    justify-content: center;
+    gap: 20px;
+}
+
+
+/* 팀명 */
+#teamName {
+    font-family: 'KBO-bold';
+    font-size: 52px;
+    color: #fff;
+    /*margin-bottom: 4px;*/
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+}
+
+/* teamHome */
+#teamHome {
+    font-family: 'KBO-light';
+    font-size: 18px;
+    color: #f9f9f9;
+    line-height: 1.4;
+    margin-bottom: 1px;
+}
+
+/* 순위 태그 */
+#teamRank {
+    display: flex;
+    justify-content: space-between; /* 좌우 끝 정렬 */
+    align-items: flex-end;
+    gap: 20px; /* 좌우 간격 */
+}
+
+/* 2025 정보 */
+.rank-2025 .rank2025-container {
+    display: flex;
+    flex-direction: column; /* 세로 정렬 */
+    align-items: flex-end;
+    row-gap: 6px; 
+}
+
+.rank-year-2025 {
+    font-family: 'KBO-medium';
+    font-size: 12px;
+    color: #cacaca;
+}
+
+.rank-number-2025 {
+    font-family: 'KBO-bold';
+    font-size: 25px;
+    color: gray
+}
+
+/* 선택된 연도의 순위 정보 */
+.rank-selected {
+    display: flex;
+    flex-direction: column; /* 세로 정렬 */
+    align-items: flex-end;  /* 오른쪽 정렬 */
+    row-gap: 6px;           /* 위아래 간격 설정 (여기서 간격 조절) */
+}
+
+.year-champion-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* 왼쪽 정렬, 오른쪽은 flex-end로 가능 */
+    row-gap: 6px;
+}
+
+.champion {
+    color: #ffefb9;
+    font-family: 'KBO-bold';
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.selected-year {
+    font-family: 'KBO-medium';
+    font-size: 20px;
+    color: #cacaca;
+}
+
+.selected-rank {
+    font-family: 'KBO-bold';
+    font-size: 60px;
+    color: #FFC000;
+    text-shadow: 1px 1px 5px rgba(0,0,0,1);
+    align-items: bottom;
+}
