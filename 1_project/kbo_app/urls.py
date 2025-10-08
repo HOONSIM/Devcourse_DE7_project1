@@ -9,4 +9,5 @@ urlpatterns = [
     path('get_team_summary/', views.get_team_summary, name = 'get_team_summary'), # 구단 요약 정보(다혜)
     path('team-matchup/', views.team_matchup, name='team_matchup'), # 구단 상대 정보
     path('ranking-change/', views.ranking_change, name='ranking_change'), # 순위 변경 창
+    path('ranking-data/', views.ranking_data, name='ranking_data')        # JSON 데이터
 ]
