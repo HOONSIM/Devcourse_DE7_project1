@@ -227,7 +227,38 @@ def set_chart_layout(fig, title, width, font_family = "KBO-Bold"):
 #################### End of functions in team_metrics #################### 
 
 def team_matchup(request):
-    return render(request, 'team_matchup.html') # 구단 상대 정보
+    teams = [
+        'LG', '두산', 'SSG', 'KT', 'NC', 'KIA', '롯데', '삼성', '한화', '키움'
+    ]
+
+    logo = {
+        'LG' : 'LG', '두산' : 'OB', 'SSG' : 'SK', 'KT' : 'KT', 'NC' : 'NC', 
+        'KIA' : 'HT', '롯데' : 'LT', '삼성' : 'SS', '한화' : 'HH', '키움' : 'WO'
+    }
+
+    selected_team1 = request.GET.get('team1')
+    selected_team2 = request.GET.get('team2')
+
+    image_url = None
+    if selected_team1 and selected_team2:
+        image_url = f"images/hoon_team_matchup/{selected_team1}_{selected_team2}.png"
+
+    teams_with_logo = [{'team': t, 'code': logo[t]} for t in teams]
+    selected_code1 = logo.get(selected_team1)
+    selected_code2 = logo.get(selected_team2)
+
+    return render(request, 'team_matchup.html', {
+        'teams': teams,
+        'selected_team1': selected_team1,
+        'selected_team2': selected_team2,
+        'image_url': image_url,
+        'logo' : logo,
+        'teams_with_logo': teams_with_logo,
+        'selected_code1': selected_code1,
+        'selected_code2': selected_code2,
+    })
+
+
 
 def ranking_change(request):
     """순위 변경 페이지 렌더링"""
