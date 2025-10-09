@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}구단 정보{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/team_list.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="team_list-container">
+
+    <div class="control-panel">
+        <div class="tab-controls">
+            <button id="tab-hitter" class="active" data-type="hitter">타자</button>
+            <button id="tab-pitcher" data-type="pitcher">투수</button>
+            <button id="tab-defense" data-type="defense">수비</button>
+            <button id="tab-runner" data-type="runner">주루</button>
+        </div>
+        <select id="year-select"></select>
+    </div>
+
+    <h2>TOP 5</h2>
+    <div id="top5-display" class="top5-cards"></div>
+
+    <div class="ranking-area">
+        <h2>전체 팀 기록</h2>
+        <table id="ranking-table"></table>
+    </div>
+
+    <div class="heatmap-section">
+        <h2>Heatmap</h2>
+        <div class="heatmap-container">
+            <img id="heatmapImage" 
+                src="{% static 'images/heatmaps/2024_hitter.png' %}" 
+                alt="히트맵"
+                style="max-width: 100%; height: auto; border:1px solid #ccc;">
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="{% static 'js/team_list.js' %}"></script>
+{% endblock %}
