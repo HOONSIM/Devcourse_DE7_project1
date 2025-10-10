@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const teamHeader = document.getElementById("teamHeader");
+    const selectNotice = document.getElementById("selectNotice");
     const teamSelect = document.getElementById('teamSelect');
     const yearSelect = document.getElementById('yearSelect');
     const teamSummary = document.getElementById("teamSummary")
@@ -23,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const year = yearSelect.value;
 
         if (!team || !year) {
+            selectNotice.style.display = "block";
             teamSummary.style.display = "none";
             teamLogo.style.display = "none";
             teamHome.innerHTML = "";
@@ -30,24 +32,21 @@ document.addEventListener('DOMContentLoaded', () => {
             attackChart.style.display = "none";
             defenseChart.style.display = "none";
             defenseDescription.style.display = 'none';
-
             teamHeader.style.backgroundColor = "#ffffff";
             return;
-        } else {
-            attackChart.style.display = "block";
-            defenseChart.style.display = "block";
         }
 
-        console.log(`선택된 팀: ${team}`);
-        console.log(`선택된 연도: ${year}`);
+        selectNotice.style.display = "none";
+        attackChart.style.display = "block";
+        defenseChart.style.display = "block";
+        teamSummary.style.display = "flex";
+
+        console.log(`선택된 팀: ${team}, 연도: ${year}`);
 
         teamSummary.style.display = "flex";
 
-        if (team_colors[team]) {
-            teamHeader.style.backgroundColor = team_colors[team];
-        } else {
-            teamHeader.style.backgroundColor = "#ffffff";
-        }
+        
+        teamHeader.style.backgroundColor = team_colors[team] || "#ffffff";
 
         fetch(`/get_team_summary/?team=${team}&year=${year}`)
             .then(response => {
@@ -81,43 +80,43 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>`;
                 }
 
-                let yearchampionHtml = `<div class="year-champion-container">`;
+                let yearChampionHtml = `
+                    <div class="year-champion-container">
+                        ${year != 2025 && data.rank === 1 ? `<div class="champion">🏆 한국시리즈 우승</div>` : ""}
+                        <div class="selected-year">${year}</div>
+                    </div>`;
 
-                if (year != 2025 && data.rank === 1) {
-                    yearchampionHtml += `<div class="champion">🏆 한국시리즈 우승</div>`;
-                }
-
-                yearchampionHtml += `<div class="selected-year">${year}</div>`;
-                yearchampionHtml += `</div>`;
-
-                let selectedRankHtml = `<div class="selected-rank">${data.rank}위</div>`;
+                const selectedRankHtml = `<div class="selected-rank">${data.rank}위</div>`;
 
                 teamRank.innerHTML = `
-                <div class="rank-2025">${rank2025Html}</div>
-                <div class="rank-selected">
-                    ${yearchampionHtml}
-                    ${selectedRankHtml}
-                </div>
+                    <div class="rank-2025">${rank2025Html}</div>
+                    <div class="rank-selected">
+                        ${yearChampionHtml}
+                        ${selectedRankHtml}
+                    </div>
                 `;
-                
-                fetch(`/get_metrics_data?team=${team}&year=${year}`)
-                    .then(response => {
-                        if (!response.ok) throw new Error(`서버 오류: ${response.status}`);
-                        return response.json();
-                    })                    
-                    .then(data => {
-                        const attackData = JSON.parse(data.attack_chart);
-                        const defenseData = JSON.parse(data.defense_chart);
 
-                        Plotly.newPlot('attackChart', attackData.data, attackData.layout, {responsive: true});
-                        Plotly.newPlot('defenseChart', defenseData.data, defenseData.layout, {responsive: true});
-                        
-                        defenseDescription.style.display = 'block';
-                    })
-                    .catch(err => console.error("차트 로드 중 오류:", err));
+                return fetch(`/get_metrics_data?team=${team}&year=${year}`);
             })
-            .catch(error => console.error("팀 정보 로드 중 오류:", error));
+            .then(response => {
+                if (!response) return;
+                if (!response.ok) throw new Error(`서버 오류: ${response.status}`);
+                return response.json();
+            })
+            .then(data => {
+                if (!data) return;
+
+                const attackData = JSON.parse(data.attack_chart);
+                const defenseData = JSON.parse(data.defense_chart);
+
+                Plotly.newPlot("attackChart", attackData.data, attackData.layout, { responsive: true });
+                Plotly.newPlot("defenseChart", defenseData.data, defenseData.layout, { responsive: true });
+
+                defenseDescription.style.display = "block";
+            })
+            .catch(err => console.error("데이터 로드 중 오류:", err));
     }
+
     teamSelect.addEventListener('change', loadCharts);
     yearSelect.addEventListener('change', loadCharts);
 });
