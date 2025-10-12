@@ -15,7 +15,7 @@ const STATS_MAP = {
 };
 
 let currentType = 'hitter';
-let currentYear = 2024;
+let currentYear = 2025;
 let ALL_DATA = {};
 
 // --- CSV 불러오기 ---
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
         option.textContent = `${year}년`;
         yearSelect.appendChild(option);
     });
-    currentYear = 2024;
+    currentYear = 2025;
     yearSelect.value = currentYear;
 
     document.querySelectorAll('.tab-controls button').forEach(button => {
